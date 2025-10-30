@@ -1,0 +1,799 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Instalaciones y Espacios Disponibles</title>
+    <!-- Incluyendo Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons para un look profesional -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <style>
+        /* COLORES INSTITUCIONALES MUTUAL BPN */
+        :root {
+            --azul-bpn: #003468;
+            --celeste-bpn: #f0f4f8; /* Celeste muy sutil, casi gris */
+            --blanco: #ffffff;
+            --gris-texto: #4a5568;
+            --gris-borde: #e2e8f0;
+            --hover-azul: #002346; /* Azul más oscuro para hover */
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #f7fafc;
+            color: var(--gris-texto);
+            line-height: 1.6;
+        }
+
+        /* Sección principal - Ancho completo */
+        .main-section {
+            width: 100%;
+            background-color: var(--blanco);
+            padding: 20px 0; /* Reducido aún más el padding vertical */
+        }
+        
+        /* Contenedor interno centrado */
+        .container {
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+        
+        /* Título principal */
+        .main-title {
+            text-align: center;
+            color: var(--azul-bpn);
+            font-size: 36px; /* Tamaño solicitado */
+            font-weight: 700; /* Negrita (no ultra) */
+            color: #000000; /* Negro puro */
+            margin-bottom: 24px; /* Reducido el margen inferior */
+            letter-spacing: -0.5px;
+        }
+        
+        /* Galería de fotos */
+        .gallery-section {
+            margin-bottom: 32px; /* Reducido el margen inferior */
+        }
+
+        .gallery-title {
+            color: var(--azul-bpn);
+            font-size: 2rem;
+            font-weight: 700;
+            margin-bottom: 32px;
+            text-align: center;
+            display: none; /* Ocultamos el título secundario de la galería */
+        }
+        
+        /* Grid de tarjetas de información */
+        /* Tarjeta base */
+        .info-card {
+            background-color: var(--blanco);
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 52, 104, 0.06);
+            border: 1px solid var(--gris-borde);
+            transition: all 0.3s ease;
+            display: flex;
+            flex-direction: column;
+            margin-bottom: 32px; /* Espacio entre secciones */
+        }
+
+        /* Nuevo contenedor para las secciones de contenido */
+        .content-section-wrapper {
+            display: flex;
+            flex-direction: column;
+            gap: 32px;
+        }
+        
+        .info-card:hover {
+            border-color: var(--azul-bpn);
+            box-shadow: 0 8px 20px rgba(0, 52, 104, 0.12);
+            transform: translateY(-2px);
+        }
+        
+        .info-card:focus-within {
+            outline: 2px solid var(--azul-bpn);
+            outline-offset: 2px;
+        }
+        
+        /* Tarjeta destacada (Equipamiento) */
+        .info-card.featured {
+            background-color: #f0f4f8; /* Fondo azul muy claro */
+            border-color: var(--azul-bpn);
+            border-width: 3px;
+        }
+        
+        .card-title {
+            color: var(--azul-bpn);
+            font-size: 24px; /* Tamaño subtítulo */
+            font-weight: 700; /* Negrita */
+            color: #000000; /* Negro puro */
+            margin-bottom: 12px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .card-description {
+            color: var(--gris-texto);
+            margin-bottom: 20px;
+            font-size: 0.95rem;
+            font-weight: 400;
+        }
+
+        /* Lista de equipamiento */
+        .equipment-list {
+            list-style: none;
+            display: grid;
+            gap: 12px;
+        }
+        
+        .equipment-list li {
+            display: flex;
+            align-items: center;
+            font-size: 1rem;
+            color: var(--gris-texto);
+            font-weight: 500;
+            padding: 8px 12px;
+            background-color: rgba(0, 52, 104, 0.05);
+            border-radius: 8px;
+            transition: all 0.2s ease;
+        }
+        
+        .equipment-list li:hover {
+            background-color: var(--blanco);
+        }
+        
+        .equipment-list .icon {
+            font-size: 1.25rem;
+            margin-right: 12px;
+            color: var(--azul-bpn);
+            min-width: 24px;
+            text-align: center;
+        }
+
+        /* Lista de espacios (Salones, Quinchos) */
+        .space-list {
+            list-style: none;
+            display: grid;
+            gap: 10px;
+        }
+        
+        .space-item {
+            padding: 14px 20px;
+            background-color: var(--blanco);
+            color: var(--azul-bpn);
+            border: 1px solid var(--azul-bpn);
+            border-radius: 12px;
+            font-weight: 600;
+            font-size: 1rem;
+            transition: all 0.2s ease;
+            cursor: pointer; /* Cambiado de 'default' a 'pointer' */
+            text-align: center;
+            text-decoration: none; /* Asegura que no haya subrayado por defecto en <a> */
+            display: block; /* Asegura que los enlaces ocupen el mismo espacio que los li */
+        }
+
+        .space-item:hover {
+            background-color: var(--azul-bpn);
+            color: var(--blanco);
+            transform: scale(1.02);
+        }
+
+        /* Sección dividida dentro de tarjeta */
+        .card-section {
+            margin-top: 24px;
+            padding-top: 20px;
+            border-top: 2px solid var(--gris-borde);
+        }
+        
+        .card-section:first-child {
+            margin-top: 0;
+            padding-top: 0;
+            border-top: none;
+        }
+        
+        .section-label {
+            font-weight: 700;
+            color: var(--azul-bpn);
+            margin-bottom: 12px;
+            font-size: 1.1rem;
+            display: block;
+        }
+        
+        .section-note {
+            font-size: 0.9rem;
+            color: var(--gris-texto);
+            margin-bottom: 12px;
+            font-weight: 400;
+        }
+
+        /* CTA Buffet */
+        .cta-box {
+            margin-top: 24px;
+            padding: 24px;
+            background-color: #f0f4f8; /* Fondo azul muy claro */
+            border-radius: 12px;
+            border: 2px solid var(--azul-bpn);
+            text-align: center;
+        }
+        
+        .cta-box h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--azul-bpn);
+            margin-bottom: 12px;
+        }
+        
+        .cta-box a {
+            display: inline-block;
+            font-size: 1.4rem;
+            font-weight: 800;
+            color: var(--azul-bpn);
+            text-decoration: none;
+            transition: all 0.2s ease;
+            line-height: 1.4;
+        }
+        
+        .cta-box a:hover {
+            color: #001a34;
+            transform: scale(1.05);
+        }
+        
+        .cta-box a:focus {
+            outline: 2px solid var(--azul-bpn);
+            outline-offset: 4px;
+        }
+
+        /* Enlaces externos (ELIMINADOS: Se mantiene la clase para evitar errores de CSS) */
+        .external-link {
+            display: none !important; /* Ocultamos completamente el elemento */
+        }
+        
+        /* Sección recreativa - Ancho completo */
+        .recreation-section {
+            grid-column: 1 / -1;
+            background-color: var(--blanco);
+            padding: 40px;
+            border-radius: 16px;
+            border: 1px solid var(--gris-borde);
+            margin-top: 16px;
+        }
+        
+        .recreation-title {
+            color: var(--azul-bpn);
+            font-size: 24px; /* Tamaño subtítulo */
+            font-weight: 800;
+            margin-bottom: 16px;
+            text-align: center;
+        }
+        
+        .recreation-description {
+            text-align: center;
+            color: var(--gris-texto);
+            font-size: 1.05rem;
+            margin-bottom: 28px;
+            font-weight: 400;
+        }
+        
+        .recreation-items {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 16px;
+        }
+        
+        .recreation-item {
+            background-color: var(--blanco);
+            padding: 16px 24px;
+            border-radius: 12px;
+            box-shadow: 0 2px 8px rgba(0, 52, 104, 0.1);
+            font-size: 1.05rem;
+            font-weight: 600;
+            color: var(--azul-bpn);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.2s ease;
+        }
+        
+        .recreation-item:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0, 52, 104, 0.15);
+        }
+        
+        .recreation-info, .gastronomy-info {
+            flex: 1;
+        }
+        .recreation-gallery, .gastronomy-gallery {
+            flex: 1;
+        }
+
+        /* Nueva sección de Gastronomía */
+        .gastronomy-section {
+            grid-column: 1 / -1;
+            background-color: var(--blanco);
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid var(--gris-borde);
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+        
+        /* Nueva sección de Espacios Infantiles */
+        .recreation-section {
+            grid-column: 1 / -1;
+            background-color: var(--blanco);
+            padding: 32px;
+            border-radius: 16px;
+            border: 1px solid var(--gris-borde);
+            margin-top: 16px;
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 24px;
+        }
+
+        @media (min-width: 1024px) {
+            .gastronomy-section {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 32px;
+                align-items: center;
+            }
+            .recreation-section {
+                grid-template-columns: repeat(2, 1fr);
+                gap: 32px;
+                align-items: center;
+            }
+        }
+
+        .gastronomy-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+
+        .recreation-gallery {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+            order: -1; /* Mueve las imágenes a la izquierda en desktop */
+        }
+
+        .gastronomy-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 52, 104, 0.1);
+        }
+        
+        .recreation-gallery img {
+            width: 100%;
+            height: 200px;
+            object-fit: cover;
+            border-radius: 12px;
+            box-shadow: 0 4px 12px rgba(0, 52, 104, 0.1);
+        }
+
+        .recreation-icon {
+            font-size: 1.5rem;
+        }
+
+        /* --- ESTILOS DEL SLIDER --- */
+        .dcn-image-gallery-container {
+            display: flex !important;
+            flex-direction: column !important;
+            gap: 16px !important;
+            border-radius: 12px !important;
+            overflow: visible !important; 
+        }
+
+        .dcn-main-image-wrapper {
+            width: 100% !important;
+            padding-top: 56.25% !important; /* Relación de aspecto 16:9 */
+            height: 0 !important;
+            overflow: hidden !important;
+            border-radius: 16px !important; 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.1) !important;
+            position: relative !important;
+            transition: transform 300ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+
+        .dcn-main-image {
+            position: absolute !important;
+            top: 0 !important;
+            left: 0 !important;
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important; 
+            transition: opacity 0.4s ease-in-out !important; 
+        }
+
+        .dcn-nav-btn {
+            position: absolute !important;
+            top: 50% !important;
+            transform: translateY(-50%) !important;
+            background-color: var(--azul-bpn) !important;
+            color: var(--blanco) !important;
+            border: none !important;
+            padding: 14px !important;
+            border-radius: 50% !important;
+            cursor: pointer !important;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1) !important;
+            z-index: 10 !important;
+            transition: all 300ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+        }
+
+        .dcn-nav-btn:hover {
+            background-color: var(--celeste-bpn) !important;
+            color: var(--azul-bpn) !important;
+            transform: translateY(-50%) scale(1.1) !important;
+        }
+
+        .dcn-prev-btn { left: 20px !important; }
+        .dcn-next-btn { right: 20px !important; }
+
+        .dcn-thumbnails-container {
+            display: flex !important;
+            gap: 16px !important; 
+            overflow-x: auto !important; 
+            padding-bottom: 8px !important;
+            position: relative !important;
+            justify-content: center; 
+        }
+
+        .dcn-thumbnail-wrapper {
+            flex-shrink: 0 !important; 
+            width: 90px !important; 
+            height: 70px !important;
+            border-radius: 10px !important;
+            overflow: hidden !important;
+            cursor: pointer !important;
+            border: 3px solid transparent !important;
+            transition: all 0.3s ease !important;
+            position: relative !important;
+        }
+
+        .dcn-thumbnail-wrapper.active {
+            border-color: var(--azul-bpn) !important;
+            transform: scale(1.05) !important;
+            box-shadow: 0 0 0 2px var(--azul-bpn), 0 4px 12px rgba(0,0,0,0.1) !important;
+        }
+
+        .dcn-thumbnail-wrapper:hover:not(.active) {
+            transform: scale(1.02) !important;
+            opacity: 0.9;
+        }
+
+        .dcn-thumbnail-img {
+            width: 100% !important;
+            height: 100% !important;
+            object-fit: cover !important;
+        }
+        
+        @media (max-width: 480px) {
+            .container {
+                padding: 0 16px;
+            }
+            
+            .main-title {
+                font-size: 1.875rem;
+            }
+            
+            .dcn-thumbnail-wrapper {
+                width: 70px !important;
+                height: 55px !important;
+            }
+        }
+
+        @media (min-width: 1024px) {
+            .recreation-gallery {
+                order: 0; /* Restablece el orden en desktop */
+            }
+        }
+
+        @media (max-width: 1023px) {
+            .recreation-gallery {
+                order: -1; /* Mantiene las imágenes arriba en tablet */
+            }
+        }
+
+        @media (max-width: 768px) {
+            .main-title {
+                font-size: 2.25rem;
+            }
+            .info-card {
+                padding: 24px;
+            }
+        }
+
+    </style>
+</head>
+<body>
+
+<div class="main-section">
+    <div class="container">
+    
+        <h1 class="main-title">Salones y Predio</h1>
+
+        <!-- Subtítulo ELIMINADO por solicitud del usuario -->
+        
+        <!-- GALERÍA DE FOTOS -->
+        <section class="gallery-section">
+            <h2 class="gallery-title">Galería de Imágenes</h2>
+            <div class="dcn-image-gallery-container">
+                <!-- La imagen principal con botones de navegación -->
+                <div class="dcn-main-image-wrapper">
+                    <button id="prev-btn" class="dcn-nav-btn dcn-prev-btn" aria-label="Imagen anterior">
+                        <i class="fas fa-chevron-left"></i>
+                    </button>           
+                    <img id="main-gallery-image" src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761337860/salon_1_rcingl.png" alt="Exterior Salón N° 1" class="dcn-main-image">
+                    <button id="next-btn" class="dcn-nav-btn dcn-next-btn" aria-label="Imagen siguiente">
+                    <i class="fas fa-chevron-right"></i>
+                    </button>
+                </div>
+                
+                <!-- Contenedor de miniaturas para el carrusel -->
+                <div class="dcn-thumbnails-container">
+                    <div class="dcn-thumbnail-wrapper active" data-index="0">
+                        <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761337860/salon_1_rcingl.png" alt="Exterior Salón N° 1" class="dcn-thumbnail-img">
+                    </div>                
+                    <div class="dcn-thumbnail-wrapper" data-index="1">
+                        <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761311431/Quinchos_semicubiertos_gmlhi7.jpg" alt="Vista exterior de los quinchos semicubiertos" class="dcn-thumbnail-img">
+                    </div>                
+                    <div class="dcn-thumbnail-wrapper" data-index="2">
+                        <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761311421/Tinglados_ovg2el.jpg" alt="Tinglado N° 1 Semi-cubierto" class="dcn-thumbnail-img">
+                    </div>                
+                    <div class="dcn-thumbnail-wrapper" data-index="3">
+                        <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761337858/Salo%CC%81n_1_interior_ppn0pm.png" alt="Interior Salón N° 1" class="dcn-thumbnail-img">
+                    </div>
+                    <div class="dcn-thumbnail-wrapper" data-index="4">
+                        <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761311425/interior_del_quincho_semi-cubierto_tw9e8l.jpg" alt="Interior del Quincho Semi-Cubierto" class="dcn-thumbnail-img">
+                    </div>
+                    <div class="dcn-thumbnail-wrapper" data-index="5">
+                        <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761311420/Tinglados_orfgrh.jpg" alt="Tinglado vista desde el campo de juego" class="dcn-thumbnail-img">
+                    </div>
+                    <div class="dcn-thumbnail-wrapper" data-index="6">
+                        <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761337857/Salo%CC%81n_1_cocina_xeisvr.png" alt="Cocina Salón N° 1" class="dcn-thumbnail-img">
+                    </div>
+                    <div class="dcn-thumbnail-wrapper" data-index="7">
+                        <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761311416/Tinglados_III_llhpwr.jpg" alt="Tinglado vista cercana" class="dcn-thumbnail-img">
+                    </div>
+                    <div class="dcn-thumbnail-wrapper" data-index="8">
+                        <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761311431/WhatsApp_Image_2025-10-21_at_17.43.31_fp5jul.jpg" alt="Interior de Quincho semicubierto vista diferente" class="dcn-thumbnail-img">
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- GRID DE INFORMACIÓN -->
+        <div class="content-section-wrapper">
+
+            <!-- EQUIPAMIENTO GENERAL -->
+            <div class="info-card featured">
+                <h3 class="card-title">
+                    <i class="fas fa-check-circle"></i>
+                    Equipamiento General Incluido
+                </h3>
+                <p class="card-description">Todos nuestros espacios cuentan con equipamiento de alta calidad:</p>
+                <ul class="equipment-list">
+                    <li><span class="icon"><i class="fas fa-snowflake"></i></span>Heladeras</li>
+                    <li><span class="icon"><i class="fas fa-fire"></i></span>Parrilla (Acceso a sector)</li>
+                    <li><span class="icon"><i class="fas fa-fire-burner"></i></span>Cocina industrial</li>
+                    <li><span class="icon"><i class="fas fa-chair"></i></span>Mesas y sillas</li>
+                    <li><span class="icon"><i class="fas fa-scroll"></i></span>Mantelería</li>
+                    <li><span class="icon"><i class="fas fa-broom"></i></span>Servicio de limpieza</li>
+                    <li><span class="icon"><i class="fas fa-parking"></i></span>Estacionamiento en predio</li>
+                    <li><span class="icon"><i class="fas fa-shield-alt"></i></span>Control de ingreso</li>
+                    <li><span class="icon"><i class="fas fa-file-invoice"></i></span>Impuesto SACAIC y AADICAPIF</li>
+                </ul>
+            </div>
+
+            <!-- SALONES CERRADOS -->
+            <div class="info-card">
+                <h3 class="card-title">
+                    <i class="fas fa-building"></i>
+                    Salones Cerrados
+                </h3>
+                <p class="card-description">Espacios climatizados, ideales para eventos y conferencias formales.</p>
+                <ul class="space-list">
+                    <a href="https://mutualbpn.com.ar/salon-1/" target="_blank" rel="noopener noreferrer" class="space-item">Salón N° 1</a>
+                    <li class="space-item">Salón N° 2</li>
+                    <li class="space-item">Salón N° 3</li>
+                    <li class="space-item">Salón N° 4</li>
+                    <li class="space-item">Salón N° 5</li>
+                </ul>
+            </div>
+
+            <!-- QUINCHOS Y TINGLADOS -->
+            <div class="info-card">
+                <h3 class="card-title">
+                    <i class="fas fa-warehouse"></i>
+                    Áreas Semi-Cubiertas y Abiertas
+                </h3>
+                <div class="card-section">
+                    <span class="section-label">Quinchos</span>
+                    <p class="section-note">Ideales para asados. Semicubiertos con sistema de cierre mediante lona.</p>
+                    <ul class="space-list">
+                        <a href="https://mutualbpn.com.ar/quincho-1/" target="_blank" rel="noopener noreferrer" class="space-item">Quincho N° 1</a>
+                        <a href="https://mutualbpn.com.ar/quincho-2/" target="_blank" rel="noopener noreferrer" class="space-item">Quincho N° 2</a>
+                        <a href="https://mutualbpn.com.ar/quincho-3/" target="_blank" rel="noopener noreferrer" class="space-item">Quincho N° 3</a>
+                    </ul>
+                </div>
+                <div class="card-section">
+                    <span class="section-label">Tinglados</span>
+                    <ul class="space-list">
+                        <li class="space-item">Tinglado N° 1</li>
+                        <li class="space-item">Tinglado N° 2</li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- GASTRONOMÍA Y PARRILLAS -->
+            <div class="gastronomy-section">
+                <div class="gastronomy-info">
+                    <h3 class="card-title" style="font-size: 24px; font-weight: 800; color: var(--azul-bpn);">
+                        <i class="fas fa-utensils"></i>
+                        Gastronomía y Parrillas
+                    </h3>
+                    <div class="card-section">
+                        <span class="section-label">Parrillas</span>
+                        <p class="section-note">Dos sectores de parrillas amplios y dedicados, totalmente al aire libre. ¡Perfecto para tu asado!</p>
+                    </div>
+                    <div class="card-section">
+                        <span class="section-label">Buffet</span>
+                        <ul class="space-list" style="gap: 8px; grid-template-columns: 1fr;">
+                            <li class="space-item" style="cursor: default; background-color: transparent; border-color: transparent; text-align: left; padding: 4px 0;">- Servicio gastronómico permanente</li>
+                            <li class="space-item" style="cursor: default; background-color: transparent; border-color: transparent; text-align: left; padding: 4px 0;">- Disponible para eventos</li>
+                        </ul>
+                        <div class="cta-box">
+                            <h4>Para coordinación de servicios gastronómicos:</h4>
+                            <a href="tel:2996308929">
+                                <i class="fas fa-phone"></i> 299 630 8929<br>
+                                Claudio Tassano
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="gastronomy-gallery">
+                    <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761311425/interior_del_quincho_semi-cubierto_tw9e8l.jpg" alt="Parrilla del quincho" loading="lazy">
+                    <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761337857/Salo%CC%81n_1_cocina_xeisvr.png" alt="Cocina industrial" loading="lazy">
+                </div>
+            </div>
+
+            <!-- ESPACIOS RECREATIVOS (CON FOTOS) -->
+            <div class="recreation-section">
+                <div class="recreation-gallery">
+                    <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761311420/Tinglados_orfgrh.jpg" alt="Cancha de fútbol" loading="lazy">
+                    <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761509744/Club-verano1_mgk1wf.jpg" alt="Pileta en verano" loading="lazy">
+                </div>
+                <div class="recreation-info">
+                    <h2 class="recreation-title" style="text-align: left; margin-bottom: 24px;">
+                        <i class="fas fa-child"></i>
+                        Espacios Infantiles y Recreativos
+                    </h2>
+                    <p class="recreation-description" style="text-align: left;">Áreas seguras y diseñadas para la diversión de los más pequeños.</p>
+                    <div class="recreation-items" style="justify-content: flex-start;">
+                        <div class="recreation-item">
+                            <i class="fas fa-puzzle-piece recreation-icon"></i>
+                            <span>Plaza con juegos, hamacas, casita y tobogán</span>
+                        </div>
+                        <div class="recreation-item">
+                            <i class="fas fa-basketball-ball recreation-icon"></i>
+                            <span>Playón recreativo con aros de básquet</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const container = document.querySelector('.main-section');
+    if (!container) return;
+
+    const mainImage = document.getElementById('main-gallery-image');
+    const thumbnails = document.querySelectorAll('.dcn-thumbnail-wrapper');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    
+    if (!mainImage || thumbnails.length === 0 || !prevBtn || !nextBtn) return;
+
+    const allImages = Array.from(thumbnails).map(t => t.querySelector('img').src);
+    let currentIndex = 0;
+    let autoplayInterval = null;
+    
+    thumbnails.forEach((t, index) => t.dataset.index = index);
+
+    function fadeOutAndIn(element, newSrc, newAlt) {
+        element.style.opacity = '0';
+        const tempImg = new Image();
+        tempImg.src = newSrc;
+        tempImg.onload = () => {
+            setTimeout(() => {
+                element.src = newSrc;
+                element.alt = newAlt;
+                element.style.opacity = '1';
+            }, 250);
+        };
+        tempImg.onerror = () => {
+            setTimeout(() => {
+                element.src = newSrc;
+                element.alt = newAlt;
+                element.style.opacity = '1';
+            }, 250);  
+        };
+    }
+
+    function updateGallery(index) {
+        const newSrc = allImages[index];
+        const newAlt = thumbnails[index].querySelector('img').alt;
+
+        fadeOutAndIn(mainImage, newSrc, newAlt);
+        
+        thumbnails.forEach(t => t.classList.remove('active'));
+        thumbnails[index].classList.add('active');
+    }
+
+    function nextImage() {
+        currentIndex = (currentIndex < allImages.length - 1) ? currentIndex + 1 : 0;
+        updateGallery(currentIndex);
+    }
+
+    function startAutoplay() {
+        if (autoplayInterval) return; 
+        autoplayInterval = setInterval(nextImage, 4000);
+    }
+
+    function stopAutoplay() {
+        clearInterval(autoplayInterval);
+        autoplayInterval = null;
+    }
+
+    prevBtn.addEventListener('click', function() {
+        stopAutoplay();
+        currentIndex = (currentIndex > 0) ? currentIndex - 1 : allImages.length - 1;
+        updateGallery(currentIndex);
+    });
+
+    nextBtn.addEventListener('click', function() {
+        stopAutoplay();
+        nextImage();
+    });
+
+    thumbnails.forEach(function(thumbnail, index) {
+        thumbnail.addEventListener('click', function() {
+            stopAutoplay();
+            currentIndex = index;
+            updateGallery(currentIndex);
+        });
+    });
+
+    const galleryContainer = document.querySelector('.dcn-image-gallery-container');
+    if (galleryContainer) {
+        galleryContainer.addEventListener('mouseenter', stopAutoplay);
+        galleryContainer.addEventListener('mouseleave', startAutoplay);
+    }
+
+    if (allImages.length > 1) {
+        startAutoplay();
+    }
+});
+</script>
+
+</body>
+</html>

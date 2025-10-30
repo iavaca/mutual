@@ -1,0 +1,655 @@
+<div class="divi-cabana-container">
+    <!-- Header simplificado y centralizado -->
+    <div class="dcn-header-section">
+        <div class="dcn-title-container">
+            <div>
+                <!-- Título actualizado: Cabaña 1 -->
+                <h1 class="dcn-section-title">Cabaña 1</h1>
+                <div class="dcn-location">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Villa La Angostura, Neuquén, Argentina</span>
+                </div>
+            </div>
+        </div>
+        <!-- Botón de reserva visible arriba para alta conversión en móvil -->
+        <a href="https://mutualbpn1.zohocreatorportal.com" target="_blank" class="dcn-booking-button dcn-booking-button-top">
+            Reservar Ahora
+        </a>
+    </div>
+    
+    <!-- Galería de imágenes estilo Carrusel con efecto más suave -->
+    <div class="dcn-gallery-section">
+        <div class="dcn-image-gallery-container">
+            <!-- La imagen principal con botones de navegación -->
+            <div class="dcn-main-image-wrapper">
+                <button id="prev-btn" class="dcn-nav-btn dcn-prev-btn" aria-label="Imagen anterior">
+                    <i class="fas fa-chevron-left"></i>
+                </button>           
+                <img id="main-gallery-image" src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761397438/Villa_VLA_utp9e6.jpg" alt="Vista exterior de la cabaña" class="dcn-main-image">
+                <button id="next-btn" class="dcn-nav-btn dcn-next-btn" aria-label="Imagen siguiente">
+                <i class="fas fa-chevron-right"></i>
+                </button>
+            </div>
+            
+            <!-- Contenedor de miniaturas para el carrusel -->
+            <div class="dcn-thumbnails-container">
+                <div class="dcn-thumbnail-wrapper active" data-index="0">
+                    <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761397438/Villa_VLA_utp9e6.jpg" alt="Vista exterior de la cabaña" class="dcn-thumbnail-img">
+                </div>                
+                <div class="dcn-thumbnail-wrapper" data-index="1">
+                    <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761397437/Villa_alojamiento_me7n7l.png" alt="Interior de la cabaña" class="dcn-thumbnail-img">
+                </div>                
+                <div class="dcn-thumbnail-wrapper" data-index="2">
+                    <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761397436/villa_escaleras_orp0fh.png" alt="Escaleras interiores" class="dcn-thumbnail-img">
+                </div>                
+                <div class="dcn-thumbnail-wrapper" data-index="3">
+                    <img src="https://res.cloudinary.com/dw3asiqqo/image/upload/v1761397436/ban%CC%83o_villa_la_angostura_ehwkwy.png" alt="Baño de la cabaña" class="dcn-thumbnail-img">
+                </div>                
+            </div>
+        </div>
+    </div>
+    
+    <!-- ÚNICA CARD DE SERVICIOS (consolidada) -->
+    <div class="dcn-servicios-grid">
+        <div class="dcn-servicio-card dcn-full-card">
+            <ul class="dcn-servicio-list dcn-multi-column">
+                <!-- 👥 Capacidad: hasta 5 personas -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-users dcn-list-icon"></i>
+                    <span class="dcn-list-text"><strong>Capacidad:</strong> hasta 5 personas</span>
+                </li>
+                <!-- 2 habitaciones, cocina comedor + living -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-door-open dcn-list-icon"></i>
+                    <span class="dcn-list-text">2 habitaciones, cocina comedor + living</span>
+                </li>
+                <!-- 🛏️ 1 cama doble + 2 individuales + sofá cama -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-bed dcn-list-icon"></i>
+                    <span class="dcn-list-text">1 cama doble, 2 individuales y sofá cama</span>
+                </li>
+                <!-- 🛁 Baño completo -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-bath dcn-list-icon"></i>
+                    <span class="dcn-list-text">Baño completo con bañera</span>
+                </li>
+                 <!-- ☕ Microondas, tostadora y pava eléctrica -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-coffee dcn-list-icon"></i>
+                    <span class="dcn-list-text">Cocina con Microondas, tostadora y pava eléctrica</span>
+                </li>
+                <!-- 🔥 Calefacción y chimenea (se eliminó "a leña") -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-fire dcn-list-icon"></i>
+                    <span class="dcn-list-text">Calefacción y chimenea</span>
+                </li>
+                <!-- 📺 TV cable -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-tv dcn-list-icon"></i>
+                    <span class="dcn-list-text">TV con servicio de cable</span>
+                </li>
+                <!-- 📶 WiFi -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-wifi dcn-list-icon"></i>
+                    <span class="dcn-list-text">Conexión WiFi</span>
+                </li>
+                <!-- 🧺 Ropa de blanco -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-soap dcn-list-icon"></i>
+                    <span class="dcn-list-text">Ropa de blanco (sábanas y toallas)</span>
+                </li>
+                <!-- 🚗 Estacionamiento individual (se eliminó "cubierto") -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-car dcn-list-icon"></i>
+                    <span class="dcn-list-text">Estacionamiento individual</span>
+                </li>
+                <!-- 🔑 Estancia cómoda en un entorno natural -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-key dcn-list-icon"></i>
+                    <span class="dcn-list-text">Estancia cómoda en un entorno natural</span>
+                </li>
+                <!-- 🌄 Entorno tranquilo, ideal para senderismo, ciclismo y descanso -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-mountain dcn-list-icon"></i>
+                    <span class="dcn-list-text">Entorno tranquilo, ideal para senderismo, ciclismo y descanso</span>
+                </li>
+                <!-- 🔥 Parrilla individual -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-fire-alt dcn-list-icon"></i>
+                    <span class="dcn-list-text">Parrilla individual</span>
+                </li>
+                <!-- 🌳 Jardín y alarma -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-shield-alt dcn-list-icon"></i>
+                    <span class="dcn-list-text">Jardín y sistema de alarma</span>
+                </li>
+                <!-- ⛷️ A 15 min del Cerro Bayo -->
+                <li class="dcn-servicio-list-item">
+                    <i class="fas fa-skiing dcn-list-icon"></i>
+                    <span class="dcn-list-text">A 15 min del Cerro Bayo</span>
+                </li>
+            </ul>
+        </div>
+    </div>
+    
+    <!-- Botón de reserva en la parte inferior -->
+    <a href="https://mutualbpn1.zohocreatorportal.com" target="_blank" class="dcn-booking-button dcn-booking-button-bottom">
+        Reservar Ahora
+    </a>
+</div>
+
+<style>
+/* Importar fuentes y Font Awesome si no están disponibles */
+@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap');
+@import url('https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css');
+
+/* Variables CSS para Divi - Usando la paleta AZUL/CELESTE de Mutual BPN */
+.divi-cabana-container {
+    --dcn-primary: #003468 !important; /* AZUL OSCURO */
+    --dcn-primary-light: rgba(0, 52, 104, 0.1) !important; /* Fondo sutil azul */
+    --dcn-secondary: #c3dcff !important; /* CELESTE (Acción/Acento) */
+    --dcn-success: #10b981 !important;
+    --dcn-warning: #f59e0b !important;
+    --dcn-text-dark: #1f2937 !important; /* Color de texto oscuro para fondo claro */
+    --dcn-text-light: #4b5563 !important;  
+    --dcn-text-muted: #9ca3af !important;
+    --dcn-bg: #f9fafb !important;
+    --dcn-white: #ffffff !important;
+    --dcn-border: #e5e7eb !important;
+    --dcn-shadow-sm: 0 2px 4px rgba(0,0,0,0.05) !important;
+    --dcn-shadow-md: 0 4px 12px rgba(0,0,0,0.1) !important; 
+    --dcn-shadow-lg: 0 15px 30px rgba(0,0,0,0.1) !important;
+    --dcn-transition: 300ms cubic-bezier(0.4, 0, 0.2, 1) !important;
+}
+
+
+/* Reset específico para evitar conflictos con Divi */
+.divi-cabana-container * {
+    box-sizing: border-box !important;
+    /* Reset de márgenes/paddings por si Divi los inyecta */
+    margin: 0;
+    padding: 0;
+}
+
+/* Contenedor principal - Full Width */
+.divi-cabana-container {
+    font-family: 'Poppins', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif !important;
+    background: var(--dcn-bg) !important;
+    padding: 30px !important;  
+    line-height: 1.6 !important;
+    color: var(--dcn-text-dark) !important;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin: 0 !important;
+    position: relative !important;
+}
+
+/* Header Section Simplificado */
+.dcn-header-section {
+    margin-bottom: 40px !important;
+    text-align: center !important;
+}
+
+.dcn-title-container {
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: center !important;
+    gap: 12px !important;
+    margin-bottom: 24px !important; 
+}
+
+.dcn-section-title {
+    font-size: 36px !important; 
+    font-weight: 700 !important; /* Negrita */
+    color: #000000 !important; /* Negro puro */
+    margin: 0 !important;
+    line-height: 1.1 !important;
+    text-align: center !important;
+}
+
+.dcn-location {
+    display: flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    gap: 8px !important;
+    color: var(--dcn-primary) !important; /* AZUL para la ubicación */
+    font-size: 18px !important;
+    font-weight: 600 !important;
+}
+.dcn-location i {
+    color: var(--dcn-secondary) !important; /* CELESTE en el icono */
+}
+
+/* Gallery Section estilo Carrusel - Ancho Completo */
+.dcn-gallery-section {
+    margin-bottom: 48px !important;
+    width: 100% !important;
+    max-width: 1200px !important; 
+    margin-left: auto !important;
+    margin-right: auto !important;
+    padding: 0 !important;
+}
+
+.dcn-image-gallery-container {
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 16px !important;
+    border-radius: 12px !important;
+    overflow: visible !important; 
+}
+
+.dcn-main-image-wrapper {
+    width: 100% !important;
+    padding-top: 56.25% !important; /* Relación de aspecto 16:9 */
+    height: 0 !important;
+    overflow: hidden !important;
+    border-radius: 16px !important; 
+    box-shadow: var(--dcn-shadow-lg) !important;
+    position: relative !important;
+    transition: transform var(--dcn-transition) !important;
+}
+
+.dcn-main-image {
+    position: absolute !important;
+    top: 0 !important;
+    left: 0 !important;
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important; 
+    transition: opacity 0.4s ease-in-out !important; 
+}
+
+/* Botones de navegación */
+.dcn-nav-btn {
+    position: absolute !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+    background-color: var(--dcn-primary) !important; /* AZUL oscuro */
+    color: var(--dcn-white) !important;
+    border: none !important;
+    padding: 14px !important;
+    border-radius: 50% !important;
+    cursor: pointer !important;
+    box-shadow: var(--dcn-shadow-md) !important;
+    z-index: 10 !important;
+    transition: all var(--dcn-transition) !important;
+}
+
+.dcn-nav-btn:hover {
+    background-color: var(--dcn-secondary) !important; /* CELESTE en hover */
+    color: var(--dcn-primary) !important; /* Texto AZUL en hover */
+    transform: translateY(-50%) scale(1.1) !important;
+}
+
+.dcn-prev-btn {
+    left: 20px !important;
+}
+
+.dcn-next-btn {
+    right: 20px !important;
+}
+
+
+.dcn-thumbnails-container {
+    display: flex !important;
+    gap: 16px !important; 
+    overflow-x: auto !important; 
+    padding-bottom: 8px !important;
+    position: relative !important;
+    justify-content: center; 
+}
+
+/* Miniaturas */
+.dcn-thumbnail-wrapper {
+    flex-shrink: 0 !important; 
+    width: 90px !important; 
+    height: 70px !important;
+    border-radius: 10px !important;
+    overflow: hidden !important;
+    cursor: pointer !important;
+    border: 3px solid transparent !important;
+    transition: all 0.3s ease !important;
+    position: relative !important;
+}
+
+.dcn-thumbnail-wrapper.active {
+    border-color: var(--dcn-secondary) !important; /* Borde CELESTE en activo */
+    transform: scale(1.05) !important;
+    box-shadow: 0 0 0 2px var(--dcn-secondary), var(--dcn-shadow-md) !important;
+}
+
+.dcn-thumbnail-wrapper:hover:not(.active) {
+    transform: scale(1.02) !important;
+    opacity: 0.9;
+}
+
+.dcn-thumbnail-img {
+    width: 100% !important;
+    height: 100% !important;
+    object-fit: cover !important;
+}
+
+/* Servicios Grid - Se mantiene para controlar el espaciado global */
+.dcn-servicios-grid {
+    display: grid !important;
+    grid-template-columns: 1fr !important; /* Fuerza una sola columna para la tarjeta */
+    gap: 30px !important; 
+    width: 100% !important;
+    max-width: 1200px !important;
+    margin: 0 auto !important;
+}
+
+/* Tarjeta única */
+.dcn-servicio-card {
+    background: var(--dcn-white) !important;
+    padding: 30px !important; 
+    border-radius: 16px !important;
+    box-shadow: var(--dcn-shadow-sm) !important;
+    display: flex !important;
+    flex-direction: column !important;
+    gap: 24px !important;
+    border: 1px solid var(--dcn-border) !important;
+    transition: all var(--dcn-transition) !important;
+    position: relative !important;
+    overflow: hidden !important;
+}
+
+/* Barra lateral para Tarjetas Premium */
+.dcn-servicio-card::before {
+    content: '';
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 5px;
+    height: 100%;
+    background-color: var(--dcn-primary); /* AZUL */
+    transition: all var(--dcn-transition);
+    transform: scaleY(0.9); 
+    border-radius: 16px 0 0 16px;
+}
+
+.dcn-servicio-card:hover {
+    transform: translateY(-6px) !important; 
+    box-shadow: 0 8px 20px rgba(0, 52, 104, 0.2); 
+    border-color: var(--dcn-primary);
+}
+
+.dcn-servicio-card:hover::before {
+    transform: scaleY(1); 
+    background-color: var(--dcn-secondary); /* CELESTE en el hover */
+}
+
+/* Lista de servicios consolidada */
+.dcn-servicio-list {
+    list-style: none !important;
+    padding: 0 !important;
+    margin: 0 !important;
+    display: grid !important;
+    /* Múltiples columnas para la lista de características */
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)) !important; 
+    gap: 20px 30px !important; /* Separación horizontal y vertical */
+}
+
+/* En móvil, una sola columna */
+@media (max-width: 640px) {
+    .dcn-servicio-list {
+        grid-template-columns: 1fr !important;
+    }
+}
+
+.dcn-servicio-list-item {
+    display: flex !important;
+    align-items: flex-start !important;
+    gap: 12px !important;
+    color: var(--dcn-text-dark) !important;
+    padding: 0 !important; /* No necesita padding ya que está en la tarjeta */
+    border-radius: 8px !important;
+    transition: transform var(--dcn-transition) !important;
+    border-bottom: 1px solid var(--dcn-border); /* Separador sutil */
+    padding-bottom: 10px !important;
+}
+
+.dcn-servicio-list-item:hover {
+    background: none !important;
+    transform: translateX(3px) !important;
+}
+
+.dcn-list-icon {
+    font-size: 16px !important;
+    color: var(--dcn-primary) !important; /* AZUL oscuro para los iconos */
+    margin-top: 4px !important;
+    flex-shrink: 0 !important;
+}
+
+.dcn-list-text {
+    font-size: 15px !important;
+    line-height: 1.4 !important;
+}
+
+.dcn-list-text strong {
+    color: var(--dcn-primary) !important; /* Hacemos el texto clave AZUL */
+    font-weight: 600 !important;
+}
+
+/* Estilos del nuevo botón de reserva */
+.dcn-booking-button {
+    display: block !important;
+    width: fit-content !important;
+    margin: 30px auto !important;
+    padding: 18px 40px !important;
+    /* INVERSIÓN DE COLOR: Ahora es AZUL (primary) con texto BLANCO */
+    background-color: var(--dcn-primary) !important; 
+    color: var(--dcn-white) !important; 
+    font-size: 18px !important;
+    font-weight: 700 !important;
+    text-align: center !important;
+    text-decoration: none !important;
+    border-radius: 50px !important;
+    border: none !important;
+    box-shadow: 0 10px 20px rgba(0, 52, 104, 0.5) !important; /* Sombra del color azul */
+    transition: all var(--dcn-transition) !important;
+    cursor: pointer !important;
+}
+
+.dcn-booking-button:hover {
+    /* Hover se mantiene en CELESTE con texto AZUL para un buen contraste */
+    background-color: var(--dcn-secondary) !important; 
+    color: var(--dcn-primary) !important; 
+    transform: translateY(-4px) !important;
+    box-shadow: 0 15px 25px rgba(195, 220, 255, 0.8) !important;
+}
+
+.dcn-booking-button-top {
+    display: none !important; 
+}
+.dcn-booking-button-bottom {
+    /* MÁS ESPACIO EN LA PARTE INFERIOR */
+    margin-top: 10px !important; 
+    margin-bottom: 50px !important; /* Incrementado para separarlo del footer */
+}
+
+
+/* Responsive Design */
+@media (max-width: 980px) {
+    .dcn-header-section {
+        padding-bottom: 0 !important;
+    }
+    .dcn-booking-button-top {
+        display: block !important; 
+        margin-top: 10px !important;
+        /* Estilo del botón top en móvil, ahora también es AZUL */
+        background-color: var(--dcn-primary) !important; 
+        color: var(--dcn-white) !important;
+    }
+    .dcn-booking-button-bottom {
+        display: none !important; 
+    }
+}
+
+
+@media (max-width: 768px) {
+    .divi-cabana-container {
+        padding: 20px !important;
+    }
+
+    .dcn-section-title {
+        font-size: 28px !important;
+    }
+
+    .dcn-location {
+        font-size: 15px !important;
+    }
+    
+    .dcn-main-image-wrapper {
+        padding-top: 66.67% !important; 
+        border-radius: 12px !important;
+    }
+    
+    .dcn-nav-btn {
+        padding: 10px !important;
+        font-size: 16px !important;
+    }
+
+    .dcn-servicios-grid {
+        gap: 20px !important;
+    }
+
+    .dcn-servicio-card {
+        padding: 20px !important;
+    }
+}
+
+@media (max-width: 480px) {
+    .divi-cabana-container {
+        padding: 10px !important;
+    }
+
+    .dcn-image-gallery-container {
+        gap: 8px !important;
+    }
+    
+    .dcn-main-image-wrapper {
+        padding-top: 75% !important; 
+    }
+
+    .dcn-thumbnail-wrapper {
+        width: 70px !important;
+        height: 55px !important;
+    }
+    
+    .dcn-booking-button {
+        width: 90% !important;
+    }
+}
+</style>
+
+
+<script>
+document.addEventListener('DOMContentLoaded', function() {
+    const container = document.querySelector('.divi-cabana-container');
+    if (!container) return;
+
+    const mainImage = document.getElementById('main-gallery-image');
+    const thumbnails = document.querySelectorAll('.dcn-thumbnail-wrapper');
+    const prevBtn = document.getElementById('prev-btn');
+    const nextBtn = document.getElementById('next-btn');
+    
+    // Obtener todas las imágenes de las miniaturas
+    const allImages = Array.from(thumbnails).map(t => t.querySelector('img').src);
+    let currentIndex = 0;
+    let autoplayInterval = null;
+    
+    // Asignar los data-index que se usaron en el HTML para referenciarlos
+    thumbnails.forEach((t, index) => t.dataset.index = index);
+
+    // Función de transición de imagen (más limpia)
+    function fadeOutAndIn(element, newSrc, newAlt) {
+        element.style.opacity = '0';
+        // Simular la carga de la imagen
+        const tempImg = new Image();
+        tempImg.src = newSrc;
+        tempImg.onload = () => {
+            setTimeout(() => {
+                element.src = newSrc;
+                element.alt = newAlt;
+                element.style.opacity = '1';
+            }, 250); // Muestra la imagen después de un breve retardo para la transición
+        };
+        // En caso de error, muestra la imagen igual (o una de fallback si se desea)
+        tempImg.onerror = () => {
+            setTimeout(() => {
+                element.src = newSrc;
+                element.alt = newAlt;
+                element.style.opacity = '1';
+            }, 250);  
+        };
+        
+    }
+
+    // Función para actualizar la imagen principal y la miniatura activa
+    function updateGallery(index) {
+        // Obtenemos el nuevo src y alt
+        const newSrc = allImages[index];
+        const newAlt = thumbnails[index].querySelector('img').alt;
+
+        fadeOutAndIn(mainImage, newSrc, newAlt);
+        
+        // Elimina la clase 'active' de todas las miniaturas
+        thumbnails.forEach(t => t.classList.remove('active'));
+        
+        // Añade la clase 'active' a la miniatura actual
+        thumbnails[index].classList.add('active');
+
+        // Se comenta la siguiente línea para evitar que la página salte al cambiar de imagen.
+        // thumbnails[index].scrollIntoView({ behavior: 'smooth', block: 'nearest', inline: 'center' });
+    }
+
+    // Función para avanzar a la siguiente imagen
+    function nextImage() {
+        currentIndex = (currentIndex < allImages.length - 1) ? currentIndex + 1 : 0;
+        updateGallery(currentIndex);
+    }
+
+    // Funciones para controlar la reproducción automática
+    function startAutoplay() {
+        if (autoplayInterval) return; 
+        autoplayInterval = setInterval(nextImage, 4000); // 4 segundos
+    }
+
+    function stopAutoplay() {
+        clearInterval(autoplayInterval);
+        autoplayInterval = null;
+    }
+
+    // Navegación con botones
+    prevBtn.addEventListener('click', function() {
+        stopAutoplay();
+        currentIndex = (currentIndex > 0) ? currentIndex - 1 : allImages.length - 1;
+        updateGallery(currentIndex);
+    });
+
+    nextBtn.addEventListener('click', function() {
+        stopAutoplay();
+        nextImage();
+    });
+
+    // Navegación con miniaturas
+    thumbnails.forEach(function(thumbnail, index) {
+        thumbnail.addEventListener('click', function() {
+            stopAutoplay();
+            currentIndex = index;
+            updateGallery(currentIndex);
+        });
+    });
+
+    // Pausar al pasar el ratón y reanudar al salir
+    const galleryContainer = document.querySelector('.dcn-image-gallery-container');
+    galleryContainer.addEventListener('mouseenter', stopAutoplay);
+    galleryContainer.addEventListener('mouseleave', startAutoplay);
+
+    // Iniciar la reproducción automática solo si hay más de 1 imagen
+    if (allImages.length > 1) {
+        startAutoplay();
+    }
+});
+</script>
