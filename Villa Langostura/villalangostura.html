@@ -1,595 +1,598 @@
 <!--
-  INSTRUCCIONES PARA INTEGRAR EN DIVI (WORDPRESS)
+INSTRUCCIONES PARA INTEGRAR EN DIVI (WORDPRESS)
 
-  PASO 1: CÓDIGO PARA EL <HEAD>
-  Copia las siguientes cuatro líneas y pégalas en tu panel de WordPress en:
-  Divi > Opciones del Tema > Integración > "Agregar código al < head > de tu blog"
+PASO 1: CÓDIGO PARA EL <HEAD>
+Copia las siguientes cuatro líneas y pégalas en tu panel de WordPress en:
+Divi > Opciones del Tema > Integración > "Agregar código al < head > de tu blog"
 
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
 
-  -----------------------------------------------------------------------------------------------
+-----------------------------------------------------------------------------------------------
 
-  PASO 2: CÓDIGO PARA EL MÓDULO DE CÓDIGO DE DIVI
-  Copia TODO el código que empieza desde la etiqueta <style> hasta el final de este archivo
-  y pégalo en un módulo de "Código" de Divi en la página donde quieras mostrar este contenido.
+PASO 2: CÓDIGO PARA EL MÓDULO DE CÓDIGO DE DIVI
+Copia TODO el código que empieza desde la etiqueta <style> hasta el final de este archivo
+y pégalo en un módulo de "Código" de Divi en la página donde quieras mostrar este contenido.
 
 -->
 <!DOCTYPE html>
 <html lang="es">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <!-- Enlace a la biblioteca de iconos Font Awesome -->
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
-    <!-- Enlace a la fuente de Google Fonts: Poppins -->
-    <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
-    <style>
-        /* Estilos generales y variables */
-        :root {
-            --color-primary: #003468; /* AZUL OSCURO de Mutual BPN */
-            --color-secondary: #c3dcff; /* CELESTE de Mutual BPN (Accento) */
-            --color-text-dark: #1f2937;
-            --color-text-light: #4b5563;
-            --color-bg: #f3f4f6;
-            --color-white: #ffffff;
-            --shadow-md: 0 4px 10px rgba(0, 52, 104, 0.1);
-            --shadow-lg: 0 10px 20px rgba(0, 52, 104, 0.15);
-            --color-bg-light: rgba(195, 220, 255, 0.3); /* Fondo sutil para hover */
-        }
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<!-- Enlace a la biblioteca de iconos Font Awesome -->
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css" crossorigin="anonymous" referrerpolicy="no-referrer" />
+<!-- Enlace a la fuente de Google Fonts: Poppins -->
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+/* Estilos generales y variables */
+:root {
+--color-primary: #003468; /* AZUL OSCURO de Mutual BPN */
+--color-secondary: #c3dcff; /* CELESTE de Mutual BPN (Accento) */
+--color-text-dark: #1f2937;
+--color-text-light: #4b5563;
+--color-bg: #f3f4f6;
+--color-white: #ffffff;
+--shadow-md: 0 4px 10px rgba(0, 52, 104, 0.1);
+--shadow-lg: 0 10px 20px rgba(0, 52, 104, 0.15);
+--color-bg-light: rgba(195, 220, 255, 0.3); /* Fondo sutil para hover */
 
-        /* Contenedor principal */
-        #villa-container-wrapper {
-            font-family: 'Poppins', sans-serif;
-            background-color: var(--color-bg);
-            padding: 2rem;
-            line-height: 1.6;
-            min-height: 100vh;
-        }
+} 
+ 
+/* Contenedor principal */
+#villa-container-wrapper {
+font-family: 'Poppins', sans-serif;
+background-color: var(--color-bg);
+padding: 2rem;
+line-height: 1.6;
+min-height: 100vh;
+}
 
-        #villa-container-wrapper .container {
-            max-width: 1400px;
-            margin: 0 auto;
-        }
+#villa-container-wrapper .container {
+max-width: 1400px;
+margin: 0 auto;
+}
 
-        /* Layout principal - Grid responsivo */
-        #villa-container-wrapper .main-layout {
-            display: grid;
-            grid-template-columns: 1fr;
-            gap: 2rem;
-            margin-bottom: 3rem;
-        }
+/* Layout principal - Grid responsivo */
+#villa-container-wrapper .main-layout {
+display: grid;
+grid-template-columns: 1fr;
+gap: 2rem;
+margin-bottom: 3rem;
+}
 
-        @media (min-width: 1024px) {
-            #villa-container-wrapper .main-layout {
-                /* El primer elemento (Alojamiento) toma 1fr (ancho)
-                   El segundo elemento (Actividades) toma 400px (estrecho) */
-                grid-template-columns: 1fr 400px;
-                gap: 3rem;
-            }
-        }
+@media (min-width: 1024px) {
+#villa-container-wrapper .main-layout {
+/* El primer elemento (Alojamiento) toma 1fr (ancho)
+El segundo elemento (Actividades) toma 400px (estrecho) */
+grid-template-columns: 1fr 400px;
+gap: 3rem;
+}
+}
 
-        /* Sección de actividades (ahora en la columna derecha/estrecha) */
-        #villa-container-wrapper .activities-section {
-            background-color: var(--color-white);
-            border-radius: 1.5rem;
-            padding: 2.5rem;
-            box-shadow: var(--shadow-md);
-            /* Borde lateral para el nuevo layout */
-            border-left: 5px solid var(--color-primary); 
-            border-top: none; 
-        }
+/* Sección de actividades (ahora en la columna derecha/estrecha) */
+#villa-container-wrapper .activities-section {
+background-color: var(--color-white);
+border-radius: 1.5rem;
+padding: 2.5rem;
+box-shadow: var(--shadow-md);
+/* Borde lateral para el nuevo layout */
+border-left: 5px solid var(--color-primary);
+border-top: none;
+}
 
-        #villa-container-wrapper .section-title {
-            font-size: 2rem;
-            font-weight: 800; /* Más peso */
-            color: var(--color-primary); /* AZUL OSCURO */
-            margin-bottom: 2rem;
-            text-align: left; /* Alineación izquierda en escritorio */
-            font-family: 'Poppins', sans-serif;
-        }
+#villa-container-wrapper .section-title {
+font-size: 2rem;
+font-weight: 800; /* Más peso */
+color: var(--color-primary); /* AZUL OSCURO */
+margin-bottom: 2rem;
+text-align: left; /* Alineación izquierda en escritorio */
+font-family: 'Poppins', sans-serif;
+}
 
-        /* Lista de actividades */
-        #villa-container-wrapper .activities-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem; /* Más compacto */
-        }
+/* Lista de actividades */
+#villa-container-wrapper .activities-list {
+display: flex;
+flex-direction: column;
+gap: 1rem; /* Más compacto */
+}
 
-        #villa-container-wrapper .activity-item {
-            display: flex;
-            align-items: center; 
-            font-size: 1.05rem;
-            color: var(--color-text-dark);
-            padding: 0.75rem 1rem; /* Padding para el hover */
-            border-radius: 0.75rem;
-            transition: background-color 0.3s ease, transform 0.3s ease;
-        }
+#villa-container-wrapper .activity-item {
+display: flex;
+align-items: center;
+font-size: 1.05rem;
+color: var(--color-text-dark);
+padding: 0.75rem 1rem; /* Padding para el hover */
+border-radius: 0.75rem;
+transition: background-color 0.3s ease, transform 0.3s ease;
+}
 
-        #villa-container-wrapper .activity-item:hover {
-            background-color: var(--color-bg-light); /* Fondo Celeste sutil */
-            transform: translateX(5px);
-        }
-        
-        #villa-container-wrapper .activity-item .icon {
-            font-size: 1.4rem;
-            color: var(--color-primary); /* AZUL OSCURO */
-            margin-right: 1rem;
-            min-width: 1.4rem;
-            text-align: center;
-            transition: color 0.3s ease;
-        }
+#villa-container-wrapper .activity-item:hover {
+background-color: var(--color-bg-light); /* Fondo Celeste sutil */
+transform: translateX(5px);
+}
 
-        #villa-container-wrapper .activity-item:hover .icon {
-            color: var(--color-secondary); /* CELESTE en hover */
-        }
-        
-        #villa-container-wrapper .activity-item .text {
-            font-weight: 500;
-            color: var(--color-text-dark);
-            font-family: 'Poppins', sans-serif;
-            flex: 1;
-        }
+#villa-container-wrapper .activity-item .icon {
+font-size: 1.4rem;
+color: var(--color-primary); /* AZUL OSCURO */
+margin-right: 1rem;
+min-width: 1.4rem;
+text-align: center;
+transition: color 0.3s ease;
+}
 
-        /* Sección lateral (ahora la principal/izquierda) */
-        #villa-container-wrapper .sidebar-section {
-            display: flex;
-            flex-direction: column;
-            gap: 2rem;
-        }
+#villa-container-wrapper .activity-item:hover .icon {
+color: var(--color-secondary); /* CELESTE en hover */
+}
 
-        /* Imagen destacada - AHORA MÁS GRANDE */
-        #villa-container-wrapper .featured-image {
-            background-color: var(--color-white);
-            border-radius: 1.5rem;
-            padding: 2.5rem; /* Aumentamos el padding para más prominencia */
-            box-shadow: var(--shadow-md);
-            text-align: center;
-            border-top: 5px solid var(--color-primary); /* Borde superior para énfasis */
-        }
+#villa-container-wrapper .activity-item .text {
+font-weight: 500;
+color: var(--color-text-dark);
+font-family: 'Poppins', sans-serif;
+flex: 1;
+}
 
-        #villa-container-wrapper .image-placeholder {
-            /* Aumentamos el tamaño de la imagen/placeholder */
-            background: var(--color-primary); 
-            border-radius: 1rem;
-            height: 350px; /* Aumentamos la altura */
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 1.5rem;
-            color: var(--color-white);
-            font-weight: 600;
-            margin-bottom: 1rem;
-            overflow: hidden;
-            border: 4px solid var(--color-secondary); /* Borde Celeste */
-        }
+/* Sección lateral (ahora la principal/izquierda) */
+#villa-container-wrapper .sidebar-section {
+display: flex;
+flex-direction: column;
+gap: 2rem;
+}
 
-        #villa-container-wrapper .image-placeholder img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 0.5rem;
-        }
+/* Imagen destacada - AHORA MÁS GRANDE */
+#villa-container-wrapper .featured-image {
+background-color: var(--color-white);
+border-radius: 1.5rem;
+padding: 2.5rem; /* Aumentamos el padding para más prominencia */
+box-shadow: var(--shadow-md);
+text-align: center;
+border-top: 5px solid var(--color-primary); /* Borde superior para énfasis */
+}
 
-        /* Botones de reserva de cabañas - MUCHO MÁS GRANDES Y LLAMATIVOS */
-        #villa-container-wrapper .cabin-buttons {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem; /* Más espacio entre botones */
-            margin-top: 2rem; /* Más espacio después de la imagen */
-        }
-        #villa-container-wrapper .cabin-button {
-            padding: 1.2rem 2.5rem; /* Más padding para que sean más grandes */
-            background-color: var(--color-primary); /* AZUL OSCURO */
-            color: var(--color-white);
-            text-decoration: none;
-            font-weight: 800; /* Más peso */
-            border-radius: 9999px; 
-            transition: all 0.3s ease;
-            text-align: center;
-            font-size: 1.15rem; /* Tamaño de texto más grande */
-            box-shadow: 0 6px 15px rgba(0, 52, 104, 0.4); /* Sombra más pronunciada */
-            text-transform: uppercase; /* MAYÚSCULAS para más impacto */
-        }
-        
-        #villa-container-wrapper .cabin-button:hover {
-            background-color: var(--color-secondary); /* CELESTE en hover */
-            color: var(--color-primary); /* Texto AZUL en hover */
-            transform: translateY(-5px) scale(1.02); /* Efecto de "levantamiento" más notable */
-            box-shadow: 0 12px 25px rgba(0, 52, 104, 0.4);
-        }
+#villa-container-wrapper .image-placeholder {
+/* Aumentamos el tamaño de la imagen/placeholder */
+background: var(--color-primary);
+border-radius: 1rem;
+height: 350px; /* Aumentamos la altura */
+display: flex;
+align-items: center;
+justify-content: center;
+font-size: 1.5rem;
+color: var(--color-white);
+font-weight: 600;
+margin-bottom: 1rem;
+overflow: hidden;
+border: 4px solid var(--color-secondary); /* Borde Celeste */
+}
 
-        /* Sección de beneficios --- BAJAR PROMINENCIA (ahora dentro de activities-section) --- */
-        #villa-container-container .benefits-section {
-            text-align: center;
-            margin-top: 1rem; 
-            border-top: 1px solid #e5e7eb; /* Agregamos un borde para separar visualmente de las actividades */
-            padding-top: 1.5rem; 
-        }
+#villa-container-wrapper .image-placeholder img {
+width: 100%;
+height: 100%;
+object-fit: cover;
+border-radius: 0.5rem;
+}
 
-        #villa-container-wrapper .benefits-title {
-            font-size: 1.25rem; 
-            font-weight: 600; 
-            color: var(--color-text-dark); 
-            margin-bottom: 0.75rem;
-        }
+/* Botones de reserva de cabañas - MUCHO MÁS GRANDES Y LLAMATIVOS */
+#villa-container-wrapper .cabin-buttons {
+display: flex;
+flex-direction: column;
+gap: 1.5rem; /* Más espacio entre botones */
+margin-top: 2rem; /* Más espacio después de la imagen */
+}
+#villa-container-wrapper .cabin-button {
+padding: 1.2rem 2.5rem; /* Más padding para que sean más grandes */
+background-color: var(--color-primary); /* AZUL OSCURO */
+color: var(--color-white);
+text-decoration: none;
+font-weight: 800; /* Más peso */
+border-radius: 9999px;
+transition: all 0.3s ease;
+text-align: center;
+font-size: 1.15rem; /* Tamaño de texto más grande */
+box-shadow: 0 6px 15px rgba(0, 52, 104, 0.4); /* Sombra más pronunciada */
+text-transform: uppercase; /* MAYÚSCULAS para más impacto */
+}
 
-        #villa-container-wrapper .benefits-description {
-            color: var(--color-text-light);
-            margin-bottom: 1.5rem;
-            font-size: 0.95rem;
-        }
+#villa-container-wrapper .cabin-button:hover {
+background-color: var(--color-secondary); /* CELESTE en hover */
+color: var(--color-primary); /* Texto AZUL en hover */
+transform: translateY(-5px) scale(1.02); /* Efecto de "levantamiento" más notable */
+box-shadow: 0 12px 25px rgba(0, 52, 104, 0.4);
+}
 
-        #villa-container-wrapper .benefits-btn {
-            display: inline-block;
-            background-color: var(--color-primary); 
-            color: var(--color-white);
-            border: 2px solid var(--color-primary);
-            padding: 0.75rem 1.75rem;
-            border-radius: 9999px;
-            font-weight: 600; 
-            font-size: 1rem;
-            cursor: pointer;
-            transition: all 0.3s ease;
-            text-transform: none; 
-            letter-spacing: normal;
-            box-shadow: var(--shadow-md); 
-        }
+/* Sección de beneficios --- BAJAR PROMINENCIA (ahora dentro de activities-section) --- */
+#villa-container-container .benefits-section {
+text-align: center;
+margin-top: 1rem;
+border-top: 1px solid #e5e7eb; /* Agregamos un borde para separar visualmente de las actividades */
+padding-top: 1.5rem;
+}
 
-        #villa-container-wrapper .benefits-btn:hover {
-            background-color: var(--color-secondary); 
-            color: var(--color-primary);
-            border-color: var(--color-secondary);
-            transform: translateY(-2px);
-            box-shadow: 0 8px 15px rgba(195, 220, 255, 0.5); 
-        }
+#villa-container-wrapper .benefits-title {
+font-size: 1.25rem;
+font-weight: 600;
+color: var(--color-text-dark);
+margin-bottom: 0.75rem;
+}
 
-        /* Sección de contacto (ahora en la columna izquierda/principal) */
-        #villa-container-wrapper .contact-section {
-            background-color: var(--color-white);
-            border-radius: 1.5rem;
-            padding: 2rem;
-            box-shadow: var(--shadow-md);
-            /* Borde secundario */
-            border-bottom: 5px solid var(--color-secondary); 
-        }
+#villa-container-wrapper .benefits-description {
+color: var(--color-text-light);
+margin-bottom: 1.5rem;
+font-size: 0.95rem;
+}
 
-        #villa-container-wrapper .contact-title {
-            font-size: 1.5rem;
-            font-weight: 700;
-            color: var(--color-primary); 
-            margin-bottom: 1rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-family: 'Poppins', sans-serif;
-        }
+#villa-container-wrapper .benefits-btn {
+display: inline-block;
+background-color: var(--color-primary);
+color: var(--color-white);
+border: 2px solid var(--color-primary);
+padding: 0.75rem 1.75rem;
+border-radius: 9999px;
+font-weight: 600;
+font-size: 1rem;
+cursor: pointer;
+transition: all 0.3s ease;
+text-transform: none;
+letter-spacing: normal;
+box-shadow: var(--shadow-md);
+}
 
-        #villa-container-wrapper .contact-title .icon {
-            margin-right: 0.5rem;
-            color: var(--color-primary); 
-        }
+#villa-container-wrapper .benefits-btn:hover {
+background-color: var(--color-secondary);
+color: var(--color-primary);
+border-color: var(--color-secondary);
+transform: translateY(-2px);
+box-shadow: 0 8px 15px rgba(195, 220, 255, 0.5);
+}
 
-        #villa-container-wrapper .contact-description {
-            text-align: center;
-            color: var(--color-text-light);
-            margin-bottom: 1.5rem;
-        }
+/* Sección de contacto (ahora en la columna izquierda/principal) */
+#villa-container-wrapper .contact-section {
+background-color: var(--color-white);
+border-radius: 1.5rem;
+padding: 2rem;
+box-shadow: var(--shadow-md);
+/* Borde secundario */
+border-bottom: 5px solid var(--color-secondary);
+}
 
-        /* Enlace de Oficina Virtual - ENLACE ACTUALIZADO */
-        #villa-container-wrapper .virtual-office-button {
-            display: block;
-            width: 100%;
-            padding: 1rem 2rem;
-            background-color: var(--color-secondary); 
-            color: var(--color-primary); 
-            text-decoration: none;
-            font-weight: 700;
-            border-radius: 9999px;
-            transition: all 0.3s ease;
-            text-align: center;
-            margin-bottom: 1.5rem;
-            box-shadow: 0 4px 8px rgba(195, 220, 255, 0.5);
-        }
-        
-        #villa-container-wrapper .virtual-office-button:hover {
-            background-color: var(--color-primary); 
-            color: var(--color-white);
-            transform: scale(1.02);
-            box-shadow: 0 8px 15px rgba(0, 52, 104, 0.3);
-        }
+#villa-container-wrapper .contact-title {
+font-size: 1.5rem;
+font-weight: 700;
+color: var(--color-primary);
+margin-bottom: 1rem;
+display: flex;
+align-items: center;
+justify-content: center;
+font-family: 'Poppins', sans-serif;
+}
 
-        #villa-container-wrapper .contact-info {
-            border-top: 1px solid #e5e7eb;
-            padding-top: 1.5rem;
-        }
+#villa-container-wrapper .contact-title .icon {
+margin-right: 0.5rem;
+color: var(--color-primary);
+}
 
-        /* MODIFICACIÓN CLAVE: GRID para Contacto en Desktop */
-        @media (min-width: 1024px) {
-            #villa-container-wrapper .contact-info {
-                display: grid;
-                grid-template-columns: repeat(2, 1fr);
-                gap: 1rem 2rem; /* Espaciado entre filas y columnas */
-                padding-top: 1.5rem;
-            }
-            #villa-container-wrapper .contact-item {
-                 /* Borde inferior para separar visualmente las filas */
-                border-bottom: 1px solid #e5e7eb;
-                padding-bottom: 1rem;
-            }
-            /* El último elemento (Correo Electrónico) no lleva borde inferior */
-            #villa-container-wrapper .contact-item:last-child {
-                border-bottom: none;
-            }
-            /* El tercer elemento (WhatsApp) tampoco lleva borde inferior para alinearse con el cuarto */
-            #villa-container-wrapper .contact-item:nth-child(3) {
-                 border-bottom: none;
-            }
-            /* Asegura que el contenido quede arriba del borde */
-            #villa-container-wrapper .contact-item > div,
-            #villa-container-wrapper .contact-item > a {
-                 margin-bottom: -1rem; /* Sube ligeramente el contenido para alinearlo */
-            }
-        }
-        
-        #villa-container-wrapper .contact-item {
-            display: flex;
-            align-items: center; 
-            font-size: 0.95rem;
-            color: var(--color-text-light);
-            /* Asegurar el gap en móvil/tablet */
-            margin-bottom: 1rem; 
-        }
+#villa-container-wrapper .contact-description {
+text-align: center;
+color: var(--color-text-light);
+margin-bottom: 1.5rem;
+}
 
-        /* Reset de margin-bottom en desktop, ya gestionado por el grid gap */
-        @media (min-width: 1024px) {
-             #villa-container-wrapper .contact-item {
-                 margin-bottom: 0;
-            }
-        }
-        
-        #villa-container-wrapper .contact-item .icon {
-            font-size: 1.2rem; 
-            color: var(--color-primary); 
-            margin-right: 0.75rem;
-            min-width: 1.1rem;
-            text-align: center;
-        }
-        
-        #villa-container-wrapper .contact-item a {
-            color: var(--color-primary); 
-            text-decoration: none;
-            transition: color 0.3s ease;
-            font-weight: 600; 
-        }
-        
-        #villa-container-wrapper .contact-item a:hover {
-            color: var(--color-secondary); 
-        }
-        
-        #villa-container-wrapper .contact-item .label {
-            font-weight: 500;
-            color: var(--color-text-dark);
-            display: block;
-        }
+/* Enlace de Oficina Virtual - ENLACE ACTUALIZADO */
+#villa-container-wrapper .virtual-office-button {
+display: block;
+width: 100%;
+padding: 1rem 2rem;
+background-color: var(--color-secondary);
+color: var(--color-primary);
+text-decoration: none;
+font-weight: 700;
+border-radius: 9999px;
+transition: all 0.3s ease;
+text-align: center;
+margin-bottom: 1.5rem;
+box-shadow: 0 4px 8px rgba(195, 220, 255, 0.5);
+}
 
-        #villa-container-wrapper .contact-item span {
-            color: var(--color-text-light); 
-        }
-        
-        #villa-container-wrapper .contact-item a span {
-            color: var(--color-primary); 
-        }
+#villa-container-wrapper .virtual-office-button:hover {
+background-color: var(--color-primary);
+color: var(--color-white);
+transform: scale(1.02);
+box-shadow: 0 8px 15px rgba(0, 52, 104, 0.3);
+}
 
-        #villa-container-wrapper .contact-item a:hover span {
-            color: var(--color-secondary); 
-        }
+#villa-container-wrapper .contact-info {
+border-top: 1px solid #e5e7eb;
+padding-top: 1.5rem;
+}
+
+/* MODIFICACIÓN CLAVE: GRID para Contacto en Desktop */
+@media (min-width: 1024px) {
+#villa-container-wrapper .contact-info {
+display: grid;
+grid-template-columns: repeat(2, 1fr);
+gap: 1rem 2rem; /* Espaciado entre filas y columnas */
+padding-top: 1.5rem;
+}
+#villa-container-wrapper .contact-item {
+/* Borde inferior para separar visualmente las filas */
+border-bottom: 1px solid #e5e7eb;
+padding-bottom: 1rem;
+}
+/* El último elemento (Correo Electrónico) no lleva borde inferior */
+#villa-container-wrapper .contact-item:last-child {
+border-bottom: none;
+}
+/* El tercer elemento (WhatsApp) tampoco lleva borde inferior para alinearse con el cuarto */
+#villa-container-wrapper .contact-item:nth-child(3) {
+border-bottom: none;
+}
+/* Asegura que el contenido quede arriba del borde */
+#villa-container-wrapper .contact-item > div,
+#villa-container-wrapper .contact-item > a {
+margin-bottom: -1rem; /* Sube ligeramente el contenido para alinearlo */
+}
+}
+
+#villa-container-wrapper .contact-item {
+display: flex;
+align-items: center;
+font-size: 0.95rem;
+color: var(--color-text-light);
+/* Asegurar el gap en móvil/tablet */
+margin-bottom: 1rem;
+}
+
+/* Reset de margin-bottom en desktop, ya gestionado por el grid gap */
+@media (min-width: 1024px) {
+#villa-container-wrapper .contact-item {
+margin-bottom: 0;
+}
+}
+
+#villa-container-wrapper .contact-item .icon {
+font-size: 1.2rem;
+color: var(--color-primary);
+margin-right: 0.75rem;
+min-width: 1.1rem;
+text-align: center;
+}
+
+#villa-container-wrapper .contact-item a {
+color: var(--color-primary);
+text-decoration: none;
+transition: color 0.3s ease;
+font-weight: 600;
+}
+
+#villa-container-wrapper .contact-item a:hover {
+color: var(--color-secondary);
+}
+
+#villa-container-wrapper .contact-item .label {
+font-weight: 500;
+color: var(--color-text-dark);
+display: block;
+}
+
+#villa-container-wrapper .contact-item span {
+color: var(--color-text-light);
+}
+
+#villa-container-wrapper .contact-item a span {
+color: var(--color-primary);
+}
+
+#villa-container-wrapper .contact-item a:hover span {
+color: var(--color-secondary);
+}
 
 
-        /* --- Media Queries para Responsividad --- */
+/* --- Media Queries para Responsividad --- */
 
-        @media (max-width: 639px) {
-            #villa-container-wrapper {
-                padding: 1rem;
-            }
-            
-            #villa-container-wrapper .activities-section,
-            #villa-container-wrapper .benefits-section,
-            #villa-container-wrapper .contact-section,
-            #villa-container-wrapper .featured-image {
-                padding: 1.5rem;
-                text-align: center;
-            }
+@media (max-width: 639px) {
+#villa-container-wrapper {
+padding: 1rem;
+}
 
-            /* Cambios de borde para móvil (vuelve a ser lateral) */
-            #villa-container-wrapper .activities-section {
-                border-top: none;
-                border-left: 5px solid var(--color-primary);
-            }
+#villa-container-wrapper .activities-section,
+#villa-container-wrapper .benefits-section,
+#villa-container-wrapper .contact-section,
+#villa-container-wrapper .featured-image {
+padding: 1.5rem;
+text-align: center;
+}
 
-            /* Cambios de borde para móvil */
-            #villa-container-wrapper .featured-image {
-                border-top: none;
-                border-left: 5px solid var(--color-primary);
-            }
-            
-            #villa-container-wrapper .contact-section {
-                border-bottom: none;
-                border-left: 5px solid var(--color-secondary);
-            }
+/* Cambios de borde para móvil (vuelve a ser lateral) */
+#villa-container-wrapper .activities-section {
+border-top: none;
+border-left: 5px solid var(--color-primary);
+}
 
-            #villa-container-wrapper .section-title {
-                text-align: center;
-            }
+/* Cambios de borde para móvil */
+#villa-container-wrapper .featured-image {
+border-top: none;
+border-left: 5px solid var(--color-primary);
+}
 
-            #villa-container-wrapper .activity-item {
-                flex-direction: column;
-                align-items: center; 
-                text-align: center;
-            }
+#villa-container-wrapper .contact-section {
+border-bottom: none;
+border-left: 5px solid var(--color-secondary);
+}
 
-            #villa-container-wrapper .activity-item .icon {
-                margin-right: 0;
-                margin-left: 0;
-                margin-bottom: 0.5rem;
-            }
-            
-            #villa-container-wrapper .activity-item .text {
-                font-size: 0.9rem;
-            }
+#villa-container-wrapper .section-title {
+text-align: center;
+}
 
-            #villa-container-wrapper .benefits-btn {
-                width: 100%;
-            }
-            
-            /* En móvil, los items de contacto vuelven a apilarse verticalmente */
-            #villa-container-wrapper .contact-info {
-                display: flex;
-                flex-direction: column;
-                gap: 1rem;
-            }
-             #villa-container-wrapper .contact-item {
-                 border-bottom: none !important;
-                 padding-bottom: 0 !important;
-            }
-        }
-    </style>
+#villa-container-wrapper .activity-item {
+flex-direction: column;
+align-items: center;
+text-align: center;
+}
+
+#villa-container-wrapper .activity-item .icon {
+margin-right: 0;
+margin-left: 0;
+margin-bottom: 0.5rem;
+}
+
+#villa-container-wrapper .activity-item .text {
+font-size: 0.9rem;
+}
+
+#villa-container-wrapper .benefits-btn {
+width: 100%;
+}
+
+/* En móvil, los items de contacto vuelven a apilarse verticalmente */
+#villa-container-wrapper .contact-info {
+display: flex;
+flex-direction: column;
+gap: 1rem;
+}
+#villa-container-wrapper .contact-item {
+border-bottom: none !important;
+padding-bottom: 0 !important;
+}
+}
+</style>
 </head>
 <body>
-    <div id="villa-container-wrapper">
-        <div class="container">
-            <!-- Layout principal: SE INVIERTE EL ORDEN DE LAS COLUMNAS -->
-            <div class="main-layout">
-                
-                <!-- COLUMNA PRINCIPAL (Izquierda, 1fr): Alojamiento y Contacto (Más énfasis) -->
-                <div class="sidebar-section">
-                    
-                    <!-- Imagen destacada y botones de Reserva (Ahora más grandes) -->
-                    <div class="featured-image">
-                        <div class="image-placeholder">
-                            <!-- Utilizamos la imagen existente. Se aumentó el tamaño via CSS. -->
-                            <img src="https://mutualbpn.com.ar/wp-content/uploads/2025/08/villalaangos.jpeg" onerror="this.onerror=null;this.src='https://placehold.co/1000x350/003468/c3dcff?text=FOTO+CABA%C3%91AS+VILLA+LA+ANGOSTURA'" alt="Cabañas en Villa La Angostura">
-                        </div>
-                        <div class="cabin-buttons">
-                            <!-- ENLACE ACTUALIZADO para Cabaña 1 -->
-                            <a href="https://mutualbpn.com.ar/?page_id=1650&preview=true" target="_blank" class="cabin-button">
-                                <i class="fas fa-key"></i> Reservar la Cabaña 1
-                            </a>
-                            <!-- ENLACE ACTUALIZADO para Cabaña 2 -->
-                            <a href="https://mutualbpn.com.ar/cabana-2-villa-la-angostura/" target="_blank" class="cabin-button">
-                                <i class="fas fa-key"></i> Reservar la Cabaña 2
-                            </a>
-                        </div>
-                    </div>
-                    
-                    <!-- Sección de contacto -->
-                    <div class="contact-section">
-                        <h3 class="contact-title">
-                            <i class="fas fa-book-open icon"></i>
-                            Reservas y Contacto
-                        </h3>
-                        
-                        <p class="contact-description">
-                            Las reservas se realizan a través de la Oficina Virtual.
-                        </p>
-                        
-                        <!-- ENLACE DE OFICINA VIRTUAL MANTENIDO POR SI ES NECESARIO -->
-                        <a href="https://mutualbpn1.zohocreatorportal.com" target="_blank" class="virtual-office-button">Accedé a la Oficina Virtual</a>
-                        
-                        <div class="contact-info">
-                            
-                            <!-- Columna 1, Fila 1 -->
-                            <div class="contact-item">
-                                <i class="fas fa-map-marker-alt icon"></i>
-                                <div>
-                                    <span class="label">Contacto TURISMO</span>
-                                    <span>Talero 466. Ciudad de Neuquén</span>
-                                </div>
-                            </div>
-                            <!-- Columna 2, Fila 1 -->
-                            <div class="contact-item">
-                                <i class="fas fa-clock icon"></i>
-                                <div>
-                                    <span class="label">Horario de atención</span>
-                                    <span>De lunes a viernes de 9 a 17 horas</span>
-                                </div>
-                            </div>
-                            <!-- Columna 1, Fila 2 -->
-                            <div class="contact-item">
-                                <i class="fab fa-whatsapp icon"></i>
-                                <a href="https://wa.me/5492994221287" target="_blank">
-                                    <span class="label">WhatsApp</span>
-                                    <span>2994221287</span>
-                                </a>
-                            </div>
-                            <!-- Columna 2, Fila 2 -->
-                            <div class="contact-item">
-                                <i class="fas fa-envelope icon"></i>
-                                <a href="mailto:turismo@mutualbpn.com.ar">
-                                    <span class="label">Correo Electrónico</span>
-                                    <span>turismo@mutualbpn.com.ar</span>
-                                </a>
-                            </div>
-                            
-                        </div>
-                    </div>
-                </div>
+<div id="villa-container-wrapper">
+<div class="container">
+<!-- Layout principal: SE INVIERTE EL ORDEN DE LAS COLUMNAS -->
+<div class="main-layout">
 
-                <!-- COLUMNA SECUNDARIA (Derecha, 400px): Actividades y Beneficios (Menos énfasis) -->
-                <div class="activities-section">
-                    <h2 class="section-title">Actividades Imperdibles</h2>
-                    
-                    <div class="activities-list">
-                        <div class="activity-item">
-                            <i class="fas fa-skiing icon"></i>
-                            <div class="text">Ski y snowboard en Cerro Bayo</div>
-                        </div>
-                        
-                        <div class="activity-item">
-                            <i class="fas fa-hiking icon"></i>
-                            <div class="text">Miradores y senderos</div>
-                        </div>
-                        
-                        <div class="activity-item">
-                            <i class="fas fa-walking icon"></i>
-                            <div class="text">Paseo por Bahía Brava y Mansa</div>
-                        </div>
-                        
-                        <div class="activity-item">
-                            <i class="fas fa-ship icon"></i>
-                            <div class="text">Deportes acuáticos</div>
-                        </div>
-                        
-                        <div class="activity-item">
-                            <i class="fas fa-beer icon"></i>
-                            <div class="text">Pubs y bares</div>
-                        </div>
-                        
-                        <div class="activity-item">
-                            <i class="fas fa-shopping-bag icon"></i>
-                            <div class="text">Compras: Centro comercial y ferias artesanales</div>
-                        </div>
-                    </div>
+<!-- COLUMNA PRINCIPAL (Izquierda, 1fr): Alojamiento y Contacto (Más énfasis) -->
+<div class="sidebar-section">
 
-                    <!-- Sección de beneficios (movida aquí) -->
-                    <div class="benefits-section">
-                        <h2 class="benefits-title">Beneficios Exclusivos</h2>
-                        <p class="benefits-description">
-                            Accedé a descuentos especiales en comercios locales.
-                        </p>
-                        <button class="benefits-btn">
-                            <i class="fas fa-star"></i> Descubrir Beneficios
-                        </button>
-                    </div>
-                </div>
-                
-            </div>
-        </div>
-    </div>
+<!-- Imagen destacada y botones de Reserva (Ahora más grandes) -->
+<div class="featured-image">
+<div class="image-placeholder">
+<!-- Utilizamos la imagen existente. Se aumentó el tamaño via CSS. -->
+<img src="https://api.sincroweb.com.ar/uploads/a11a04b5e0f85c17d977abf35cfe8116.webp" onerror="this.onerror=null;this.src='https://placehold.co/1000x350/003468/c3dcff?text=FOTO+CABA%C3%91AS+VILLA+LA+ANGOSTURA'" alt="Cabañas en Villa La Angostura">
+</div>
+<div class="cabin-buttons">
+<!-- ENLACE ACTUALIZADO para Cabaña 1 -->
+<a href="https://mutualbpn.com.ar/?page_id=1650&preview=true" target="_blank" class="cabin-button">
+<i class="fas fa-key"></i> Reservar la Cabaña 1
+</a>
+<!-- ENLACE ACTUALIZADO para Cabaña 2 -->
+<a href="https://mutualbpn.com.ar/cabana-2-villa-la-angostura/" target="_blank" class="cabin-button">
+<i class="fas fa-key"></i> Reservar la Cabaña 2
+</a>
+</div>
+</div>
+
+<!-- Sección de contacto -->
+<div class="contact-section">
+<h3 class="contact-title">
+<i class="fas fa-book-open icon"></i>
+Reservas y Contacto
+</h3>
+
+<p class="contact-description">
+Las reservas se realizan a través de la Oficina Virtual.
+</p>
+
+<!-- ENLACE DE OFICINA VIRTUAL MANTENIDO POR SI ES NECESARIO -->
+<a href="https://mutualbpn1.zohocreatorportal.com" target="_blank" class="virtual-office-button">Accedé a la Oficina Virtual</a>
+
+<div class="contact-info">
+
+<!-- Columna 1, Fila 1 -->
+<div class="contact-item">
+<i class="fas fa-map-marker-alt icon"></i>
+<div>
+<span class="label">Contacto TURISMO</span>
+<span>Talero 466. Ciudad de Neuquén</span>
+</div>
+</div>
+<!-- Columna 2, Fila 1 -->
+<div class="contact-item">
+<i class="fas fa-clock icon"></i>
+<div>
+<span class="label">Horario de atención</span>
+<span>De lunes a viernes de 9 a 17 horas</span>
+</div>
+</div>
+<!-- Columna 1, Fila 2 -->
+<div class="contact-item">
+<i class="fab fa-whatsapp icon"></i>
+<a href="https://wa.me/5492994221287" target="_blank">
+<span class="label">WhatsApp</span>
+<span>2994221287</span>
+</a>
+</div>
+<!-- Columna 2, Fila 2 -->
+<div class="contact-item">
+<i class="fas fa-envelope icon"></i>
+<a href="mailto:turismo@mutualbpn.com.ar">
+<span class="label">Correo Electrónico</span>
+<span>turismo@mutualbpn.com.ar</span>
+</a>
+</div>
+
+</div>
+</div>
+</div>
+
+<!-- COLUMNA SECUNDARIA (Derecha, 400px): Actividades y Beneficios (Menos énfasis) -->
+<div class="activities-section">
+<h2 class="section-title">Actividades Imperdibles</h2>
+
+<div class="activities-list">
+<div class="activity-item">
+<i class="fas fa-skiing icon"></i>
+<div class="text"> Esquí y snowboard en Cerro Bayo</div>
+</div>
+
+<div class="activity-item">
+<i class="fas fa-hiking icon"></i>
+<div class="text">Miradores y senderos</div>
+</div>
+
+<div class="activity-item">
+<i class="fas fa-walking icon"></i>
+<div class="text">Paseo por Bahía Brava y <span style="font-size: 16px; background-color: rgb(255, 255, 255);">Bahía </span>Mansa</div>
+</div>
+
+<div class="activity-item">
+<i class="fas fa-ship icon"></i>
+<div class="text">Deportes acuáticos</div>
+</div>
+
+<div class="activity-item">
+<i class="fas fa-beer icon"></i>
+<div class="text">Pubs y bares</div>
+</div>
+
+<div class="activity-item">
+<i class="fas fa-shopping-bag icon"></i>
+<div class="text">Compras: Centro comercial y ferias artesanales</div>
+</div>
+</div>
+
+
+
+<!-- Sección de beneficios (movida aquí) --> 
+<div class="benefits-section" style="display: none;">
+<div class="benefits-section">
+<h2 class="benefits-title">Beneficios Exclusivos</h2>
+<p class="benefits-description">
+Accedé a descuentos especiales en comercios locales.
+</p>
+<button class="benefits-btn">
+<i class="fas fa-star"></i> Beneficios Con la Credencial Virtual
+</button>
+</div>
+</div>
+
+</div>
+</div>
+</div>
 </body>
 </html>
-s
